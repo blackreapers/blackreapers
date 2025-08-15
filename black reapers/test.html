@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Black Reapers</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+        .test-info {
+            background: #333;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            border: 2px solid #e53935;
+        }
+        .test-info h2 {
+            color: #e53935;
+        }
+        .test-info p {
+            color: #fff;
+        }
+        .error {
+            color: #ff4444;
+            background: #440000;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .success {
+            color: #44ff44;
+            background: #004400;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>TEST - BLACK REAPERS</h1>
+        <p>Testování načítání souborů</p>
+    </div>
+
+    <div class="main-container">
+        <div class="test-info">
+            <h2>Test CSS načítání</h2>
+            <p>Pokud vidíte červený nadpis a tmavé pozadí, CSS se načetlo správně.</p>
+            
+            <div id="css-test" class="success">
+                ✅ CSS soubor se načetl správně!
+            </div>
+            
+            <div id="js-test" class="error">
+                ❌ JavaScript test se spustí za 2 sekundy...
+            </div>
+        </div>
+
+        <div class="test-info">
+            <h2>Odkazy na stránky</h2>
+            <p><a href="black-reapers.html" class="nav-button">Hlavní stránka</a></p>
+            <p><a href="divisions.html" class="nav-button">Divize</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Test JavaScript načítání
+        setTimeout(() => {
+            const jsTest = document.getElementById('js-test');
+            jsTest.innerHTML = '✅ JavaScript funguje správně!';
+            jsTest.className = 'success';
+        }, 2000);
+
+        // Test načítání CSS
+        document.addEventListener('DOMContentLoaded', () => {
+            const computedStyle = window.getComputedStyle(document.body);
+            const bgColor = computedStyle.backgroundColor;
+            
+            if (bgColor.includes('rgb(26, 26, 26)') || bgColor.includes('rgba')) {
+                document.getElementById('css-test').innerHTML = '✅ CSS se načetl správně!';
+            } else {
+                document.getElementById('css-test').innerHTML = '❌ CSS se nenačetl správně!';
+                document.getElementById('css-test').className = 'error';
+            }
+        });
+    </script>
+</body>
+</html>
